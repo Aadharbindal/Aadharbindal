@@ -9,6 +9,10 @@
 <a href="https://github.com/Aadharbindal/dsa-programs"><img src="./assets/fw-dsa-s1.svg" alt="DSA in C++ — Data structures and algorithms, implemented topic by topic. Stack: C++" width="82%"></a><a href="https://github.com/Aadharbindal/dsa-programs"><img src="./assets/fw-dsa-go-s1.svg" alt="DSA in C++ code" width="17.9%"></a>
 </p>
 
+<img src="./assets/stats-s1.svg" alt="GitHub stats — contributions over the last 12 months, current streak, merged pull requests, stars, top languages and activity breakdown. Refreshed daily by a GitHub Action." width="100%" />
+
+<a href="https://ghfind.com/u/Aadharbindal"><img src="./assets/ghfind-s1.svg" alt="ghfind score — overall score out of 100, level, rank, score in each of six areas and the score over time. Refreshed daily by a GitHub Action." width="100%" /></a>
+
 <img src="./assets/tech-s1.svg" alt="Tech — Languages: C++, Python, JavaScript, TypeScript, SQL. Frontend: React, Next.js, Vite, Tailwind CSS, Framer Motion. Backend: Node.js, Express, REST APIs. Databases: MySQL, PostgreSQL, MongoDB. Systems: Linux, Bash, QEMU. Tools: Git, Docker, Postman, Vercel, Render." width="100%" />
 
 <p>

@@ -1,0 +1,45 @@
+name: Update GitHub stats
+
+on:
+  schedule:
+    - cron: "17 21 * * *"   # daily, 02:47 IST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/stats.mjs
+      - scripts/ghfind.mjs
+      - .github/workflows/stats.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch ghfind score and render assets/ghfind-s1.svg
+        continue-on-error: true
+        run: node scripts/ghfind.mjs
+      - name: Render assets/stats-s1.svg
+        env:
+          # Optional: add a STATS_TOKEN secret (classic PAT, read:user) to count private contributions too.
+          GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: node scripts/stats.mjs
+      - name: Commit if changed
+        run: |
+          if [ -n "$(git status --porcelain assets data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add assets data
+            git commit -m "Refresh GitHub stats and ghfind score"
+            git push
+          fi
