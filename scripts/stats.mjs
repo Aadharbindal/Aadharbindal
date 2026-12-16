@@ -1,10 +1,10 @@
-// Renders assets/stats-s2.svg: a neon GitHub stats dashboard, refreshed daily by .github/workflows/stats.yml.
+// Renders assets/stats-s3.svg: a neon GitHub stats dashboard, refreshed daily by .github/workflows/stats.yml.
 // Usage:  GH_TOKEN=... node scripts/stats.mjs            (live data, used by the workflow)
 //         node scripts/stats.mjs --sample [--static]     (stand-in data, for previews)
 import { writeFile, readFile } from 'node:fs/promises';
 
 const LOGIN = process.env.STATS_LOGIN || 'Aadharbindal';
-const OUT = process.env.STATS_OUT || new URL('../assets/stats-s2.svg', import.meta.url);
+const OUT = process.env.STATS_OUT || new URL('../assets/stats-s3.svg', import.meta.url);
 const args = new Set(process.argv.slice(2));
 const STATIC = args.has('--static');
 
