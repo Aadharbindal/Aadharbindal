@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Render assets/stats-s1.svg
+      - name: Render assets/stats-s2.svg
         env:
           # Optional: add a STATS_TOKEN secret (classic PAT, read:user) to count private contributions too.
           GH_TOKEN: ${{ secrets.STATS_TOKEN || secrets.GITHUB_TOKEN }}

@@ -1,10 +1,10 @@
-// Renders assets/stats-s1.svg: a neon GitHub stats dashboard, refreshed daily by .github/workflows/stats.yml.
+// Renders assets/stats-s2.svg: a neon GitHub stats dashboard, refreshed daily by .github/workflows/stats.yml.
 // Usage:  GH_TOKEN=... node scripts/stats.mjs            (live data, used by the workflow)
 //         node scripts/stats.mjs --sample [--static]     (stand-in data, for previews)
 import { writeFile, readFile } from 'node:fs/promises';
 
 const LOGIN = process.env.STATS_LOGIN || 'Aadharbindal';
-const OUT = process.env.STATS_OUT || new URL('../assets/stats-s1.svg', import.meta.url);
+const OUT = process.env.STATS_OUT || new URL('../assets/stats-s2.svg', import.meta.url);
 const args = new Set(process.argv.slice(2));
 const STATIC = args.has('--static');
 
@@ -152,9 +152,9 @@ function render(s) {
 <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
 <linearGradient id="iconBlue" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
 <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#FACC15"/></linearGradient>
-<linearGradient id="panel" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0D1B3D"/><stop offset="1" stop-color="#08112A"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1020"/><stop offset="1" stop-color="#070B17"/></linearGradient>
 <radialGradient id="bgGlow" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stop-color="#1E3A8A" stop-opacity="0.28"/><stop offset="1" stop-color="#050A18" stop-opacity="0"/></radialGradient>
-<radialGradient id="gold" cx="1" cy="1" r="0.9"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.45"/><stop offset="0.6" stop-color="#F59E0B" stop-opacity="0.08"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
+<radialGradient id="gold" cx="1" cy="1" r="0.9"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.22"/><stop offset="0.6" stop-color="#F59E0B" stop-opacity="0.04"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
 <filter id="blur6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
 <clipPath id="c"><rect width="${W}" height="${H}" rx="20"/></clipPath>
@@ -176,7 +176,7 @@ text { font-family:'InterStats',Inter,system-ui,-apple-system,'Segoe UI',Roboto,
 .breathe { transform-box:fill-box; transform-origin:center; animation:breathe 2.4s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .pop,.rise,.fade { opacity:1; animation:none; transform:none; } .grow { transform:none; animation:none; } .draw { stroke-dashoffset:0; animation:none; } .breathe { animation:none; } }
 </style>`);
-  p(`<g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="#050A18"/><rect width="${W}" height="${H}" fill="url(#bgGlow)"/>`);
+  p(`<g clip-path="url(#c)"><rect width="${W}" height="${H}" fill="#050A18"/>`);
 
   // ---- header ----
   p(`<g${anim('rise', 0)}>`);
@@ -193,20 +193,20 @@ text { font-family:'InterStats',Inter,system-ui,-apple-system,'Segoe UI',Roboto,
 
   // ---- KPI cards ----
   const kpis = [
-    { label: 'CONTRIBUTIONS', val: fmt(s.total), sub: 'In the last 12 months', subIcon: 'arrowUp', subColor: '#22C55E', icon: 'trophy', c: '#A855F7', c2: '#6366F1', tint: '#2A1863', spark: sr.monthly },
-    { label: 'CURRENT STREAK', val: `${st.current}`, sub: `day${st.current === 1 ? '' : 's'} · longest ${st.longest}`, subIcon: 'flame', icon: 'calendar', c: '#2DD4BF', c2: '#14B8A6', tint: '#06393A', spark: sr.daily },
-    { label: 'MERGED PRS', val: fmt(s.mergedAll), sub: `of ${fmt(s.prsAll)} opened, all time`, icon: 'merge', c: '#3B82F6', c2: '#60A5FA', tint: '#0E2A6B', spark: sr.weekly, nodes: true },
-    { label: 'STARS EARNED', val: fmt(s.stars), sub: `${fmt(s.repos)} repos · ${fmt(s.followers)} followers`, subIcon: 'star', subColor: '#FBBF24', icon: 'star', c: '#FBBF24', c2: '#F59E0B', tint: '#33250A', gold: true },
+    { label: 'CONTRIBUTIONS', val: fmt(s.total), sub: 'In the last 12 months', subIcon: 'arrowUp', subColor: '#22C55E', icon: 'trophy', c: '#A855F7', c2: '#6366F1', tint: '#160F31', spark: sr.monthly },
+    { label: 'CURRENT STREAK', val: `${st.current}`, sub: `day${st.current === 1 ? '' : 's'} · longest ${st.longest}`, subIcon: 'flame', icon: 'calendar', c: '#2DD4BF', c2: '#14B8A6', tint: '#061F20', spark: sr.daily },
+    { label: 'MERGED PRS', val: fmt(s.mergedAll), sub: `of ${fmt(s.prsAll)} opened, all time`, icon: 'merge', c: '#3B82F6', c2: '#60A5FA', tint: '#0B1736', spark: sr.weekly, nodes: true },
+    { label: 'STARS EARNED', val: fmt(s.stars), sub: `${fmt(s.repos)} repos · ${fmt(s.followers)} followers`, subIcon: 'star', subColor: '#FBBF24', icon: 'star', c: '#FBBF24', c2: '#F59E0B', tint: '#1B1509', gold: true },
   ];
   const cw = 266, cg = 20, cy = 119, ch = 146;
   kpis.forEach((k, i) => {
     const x = 38 + i * (cw + cg);
-    p(`<defs><linearGradient id="k${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${k.tint}"/><stop offset="0.65" stop-color="#0A1228"/><stop offset="1" stop-color="#080F22"/></linearGradient>`);
+    p(`<defs><linearGradient id="k${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${k.tint}"/><stop offset="0.6" stop-color="#0A1020"/><stop offset="1" stop-color="#070B17"/></linearGradient>`);
     p(`<linearGradient id="ka${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${k.c}" stop-opacity="0.45"/><stop offset="1" stop-color="${k.c}" stop-opacity="0"/></linearGradient>`);
     p(`<linearGradient id="kl${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${k.c2}"/><stop offset="1" stop-color="${k.c}"/></linearGradient>`);
     p(`<clipPath id="kc${i}"><rect width="${cw}" height="${ch}" rx="18"/></clipPath></defs>`);
     p(`<g transform="translate(${x},${cy})"><g${anim('pop', 0.15 + i * 0.08)}>`);
-    p(`<rect width="${cw}" height="${ch}" rx="18" fill="none" stroke="${k.c}" stroke-width="3" opacity="0.55" filter="url(#blur6)"/>`);
+    p(`<rect width="${cw}" height="${ch}" rx="18" fill="none" stroke="${k.c}" stroke-width="3" opacity="0.3" filter="url(#blur6)"/>`);
     p(`<rect width="${cw}" height="${ch}" rx="18" fill="url(#k${i})"/>`);
     p(`<g clip-path="url(#kc${i})">`);
     if (k.gold) p(`<rect width="${cw}" height="${ch}" fill="url(#gold)"/>`);
@@ -227,7 +227,7 @@ text { font-family:'InterStats',Inter,system-ui,-apple-system,'Segoe UI',Roboto,
       if (!k.nodes) { const e = pts.at(-1); p(`<circle cx="${r1(Math.min(e[0], cw - 6))}" cy="${r1(e[1])}" r="3.5" fill="${k.c}"/>`); }
     }
     p(`</g>`);
-    p(`<rect x="0.6" y="0.6" width="${cw - 1.2}" height="${ch - 1.2}" rx="17.4" fill="none" stroke="${k.c}" stroke-width="1.4" stroke-opacity="0.9"/>`);
+    p(`<rect x="0.6" y="0.6" width="${cw - 1.2}" height="${ch - 1.2}" rx="17.4" fill="none" stroke="${k.c}" stroke-width="1.4" stroke-opacity="0.75"/>`);
     p(`<g opacity="0.55" filter="url(#blur3)">${icon(k.icon, 26, 17, 36, k.c)}</g>${icon(k.icon, 26, 17, 36, k.c)}`);
     p(`<text x="82" y="42" font-size="16" font-weight="700" letter-spacing="0.2" fill="${FG}">${k.label}</text>`);
     p(`<text class="num" x="26" y="103" font-size="52" font-weight="800" letter-spacing="-1.5" fill="#FFFFFF">${esc(k.val)}</text>`);
@@ -240,8 +240,8 @@ text { font-family:'InterStats',Inter,system-ui,-apple-system,'Segoe UI',Roboto,
   // ---- heatmap panel ----
   const hx = 38, hy = 286, hw = W - 76, hh = 252;
   const panel = (x, y, w, h, color = '#2563EB') => {
-    p(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="${color}" stroke-width="3" opacity="0.35" filter="url(#blur6)"/>`);
-    p(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="url(#panel)" stroke="#24467F" stroke-width="1.3"/>`);
+    p(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="${color}" stroke-width="3" opacity="0.2" filter="url(#blur6)"/>`);
+    p(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="url(#panel)" stroke="#1E3A6E" stroke-width="1.3"/>`);
   };
   p(`<g${anim('fade', 0.4)}>`);
   panel(hx, hy, hw, hh);
