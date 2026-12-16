@@ -1,4 +1,4 @@
-<img src="./assets/hero-s1.svg" alt="Aadhar Bindal — Information Technology undergraduate at JECRC, Jaipur. I build full-stack web applications and work on applied machine learning — mostly React and Node.js on the front, Python on the model side." width="100%" />
+<img src="./assets/hero-s2.svg" alt="Aadhar Bindal — Information Technology undergraduate at JECRC, Jaipur. I build full-stack web applications and work on applied machine learning — mostly React and Node.js on the front, Python on the model side." width="100%" />
 
 <p>
 <img src="./assets/fw-head-s1.svg" alt="Featured Work" width="100%"><br>
