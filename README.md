@@ -11,8 +11,8 @@
 
 <img src="./assets/stats-s1.svg" alt="GitHub stats — contributions over the last 12 months, current streak, merged pull requests, stars, top languages and activity breakdown. Refreshed daily by a GitHub Action." width="100%" />
 
-<img src="./assets/tech-s1.svg" alt="Tech — Languages: C++, Python, JavaScript, TypeScript, SQL. Frontend: React, Next.js, Vite, Tailwind CSS, Framer Motion. Backend: Node.js, Express, REST APIs. Databases: MySQL, PostgreSQL, MongoDB. Systems: Linux, Bash, QEMU. Tools: Git, Docker, Postman, Vercel, Render." width="100%" />
+<img src="./assets/tech-s2.svg" alt="Tech — Languages: C++, Python, JavaScript, TypeScript, SQL. Frontend: React, Next.js, Vite, Tailwind CSS, Framer Motion. Backend: Node.js, Express, REST APIs. Databases: MySQL, PostgreSQL, MongoDB. Systems: Linux, Bash, QEMU. Tools: Git, Docker, Postman, Vercel, Render." width="100%" />
 
 <p>
-<a href="https://aadharbindal.github.io/Portfolio/"><img src="./assets/reach-portfolio-s1.svg" alt="Reach Me — Portfolio: aadharbindal.github.io/Portfolio" width="50%"></a><a href="mailto:aadharbindal.it27@jecrc.ac.in"><img src="./assets/reach-email-s1.svg" alt="Reach Me — Email: aadharbindal.it27@jecrc.ac.in" width="49.9%"></a>
+<a href="https://aadharbindal.github.io/Portfolio/"><img src="./assets/reach-portfolio-s2.svg" alt="Reach Me — Portfolio: aadharbindal.github.io/Portfolio" width="50%"></a><a href="mailto:aadharbindal.it27@jecrc.ac.in"><img src="./assets/reach-email-s2.svg" alt="Reach Me — Email: aadharbindal.it27@jecrc.ac.in" width="49.9%"></a>
 </p>
