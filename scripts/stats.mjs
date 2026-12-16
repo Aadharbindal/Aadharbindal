@@ -157,7 +157,7 @@ function render(s) {
 <radialGradient id="gold" cx="1" cy="1" r="0.9"><stop offset="0" stop-color="#F59E0B" stop-opacity="0.22"/><stop offset="0.6" stop-color="#F59E0B" stop-opacity="0.04"/><stop offset="1" stop-color="#F59E0B" stop-opacity="0"/></radialGradient>
 <filter id="blur6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
 <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
-<clipPath id="c"><rect width="${W}" height="${H}" rx="20"/></clipPath>
+<clipPath id="c"><rect width="${W}" height="${H}" rx="8"/></clipPath>
 </defs><style>
 ${fontFaces}
 text { font-family:'InterStats',Inter,system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-kerning:normal; }
@@ -187,7 +187,7 @@ text { font-family:'InterStats',Inter,system-ui,-apple-system,'Segoe UI',Roboto,
   p(`<text x="187" y="93" font-size="16" fill="${SUB}">Code <tspan fill="${DIM}" dx="4">•</tspan><tspan dx="6">Contribute</tspan> <tspan fill="${DIM}" dx="4">•</tspan><tspan dx="6">Build</tspan></text>`);
   const pillText = `Updated: ${updated}`;
   const pw = Math.round(64 + pillText.length * 7.7), px = W - 38 - pw;
-  p(`<rect x="${px}" y="35" width="${pw}" height="38" rx="19" fill="#0A1430" stroke="#1F3A63" stroke-width="1.2"/>`);
+  p(`<rect x="${px}" y="35" width="${pw}" height="38" rx="6" fill="#0A1430" stroke="#1F3A63" stroke-width="1.2"/>`);
   p(`<circle${STATIC ? '' : ' class="breathe"'} cx="${px + 24}" cy="54" r="7" fill="#22C55E" opacity="0.3"/><circle cx="${px + 24}" cy="54" r="6" fill="#22C55E"/>`);
   p(`<text x="${px + 46}" y="59" font-size="15" fill="${FG}">${esc(pillText)}</text></g>`);
 
@@ -204,10 +204,10 @@ text { font-family:'InterStats',Inter,system-ui,-apple-system,'Segoe UI',Roboto,
     p(`<defs><linearGradient id="k${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${k.tint}"/><stop offset="0.6" stop-color="#0A1020"/><stop offset="1" stop-color="#070B17"/></linearGradient>`);
     p(`<linearGradient id="ka${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${k.c}" stop-opacity="0.45"/><stop offset="1" stop-color="${k.c}" stop-opacity="0"/></linearGradient>`);
     p(`<linearGradient id="kl${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${k.c2}"/><stop offset="1" stop-color="${k.c}"/></linearGradient>`);
-    p(`<clipPath id="kc${i}"><rect width="${cw}" height="${ch}" rx="18"/></clipPath></defs>`);
+    p(`<clipPath id="kc${i}"><rect width="${cw}" height="${ch}" rx="6"/></clipPath></defs>`);
     p(`<g transform="translate(${x},${cy})"><g${anim('pop', 0.15 + i * 0.08)}>`);
-    p(`<rect width="${cw}" height="${ch}" rx="18" fill="none" stroke="${k.c}" stroke-width="3" opacity="0.3" filter="url(#blur6)"/>`);
-    p(`<rect width="${cw}" height="${ch}" rx="18" fill="url(#k${i})"/>`);
+    p(`<rect width="${cw}" height="${ch}" rx="6" fill="none" stroke="${k.c}" stroke-width="3" opacity="0.3" filter="url(#blur6)"/>`);
+    p(`<rect width="${cw}" height="${ch}" rx="6" fill="url(#k${i})"/>`);
     p(`<g clip-path="url(#kc${i})">`);
     if (k.gold) p(`<rect width="${cw}" height="${ch}" fill="url(#gold)"/>`);
     if (k.spark && k.spark.length > 1) {
@@ -227,7 +227,7 @@ text { font-family:'InterStats',Inter,system-ui,-apple-system,'Segoe UI',Roboto,
       if (!k.nodes) { const e = pts.at(-1); p(`<circle cx="${r1(Math.min(e[0], cw - 6))}" cy="${r1(e[1])}" r="3.5" fill="${k.c}"/>`); }
     }
     p(`</g>`);
-    p(`<rect x="0.6" y="0.6" width="${cw - 1.2}" height="${ch - 1.2}" rx="17.4" fill="none" stroke="${k.c}" stroke-width="1.4" stroke-opacity="0.75"/>`);
+    p(`<rect x="0.6" y="0.6" width="${cw - 1.2}" height="${ch - 1.2}" rx="5.4" fill="none" stroke="${k.c}" stroke-width="1.4" stroke-opacity="0.75"/>`);
     p(`<g opacity="0.55" filter="url(#blur3)">${icon(k.icon, 26, 17, 36, k.c)}</g>${icon(k.icon, 26, 17, 36, k.c)}`);
     p(`<text x="82" y="42" font-size="16" font-weight="700" letter-spacing="0.2" fill="${FG}">${k.label}</text>`);
     p(`<text class="num" x="26" y="103" font-size="52" font-weight="800" letter-spacing="-1.5" fill="#FFFFFF">${esc(k.val)}</text>`);
@@ -240,8 +240,8 @@ text { font-family:'InterStats',Inter,system-ui,-apple-system,'Segoe UI',Roboto,
   // ---- heatmap panel ----
   const hx = 38, hy = 286, hw = W - 76, hh = 252;
   const panel = (x, y, w, h, color = '#2563EB') => {
-    p(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="none" stroke="${color}" stroke-width="3" opacity="0.2" filter="url(#blur6)"/>`);
-    p(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="18" fill="url(#panel)" stroke="#1E3A6E" stroke-width="1.3"/>`);
+    p(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="${color}" stroke-width="3" opacity="0.2" filter="url(#blur6)"/>`);
+    p(`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="url(#panel)" stroke="#1E3A6E" stroke-width="1.3"/>`);
   };
   p(`<g${anim('fade', 0.4)}>`);
   panel(hx, hy, hw, hh);
