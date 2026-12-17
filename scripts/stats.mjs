@@ -1,10 +1,10 @@
-// Renders assets/stats-s4.svg: a neon GitHub stats dashboard, refreshed daily by .github/workflows/stats.yml.
+// Renders assets/stats-s5.svg: a neon GitHub stats dashboard, refreshed daily by .github/workflows/stats.yml.
 // Usage:  GH_TOKEN=... node scripts/stats.mjs            (live data, used by the workflow)
 //         node scripts/stats.mjs --sample [--static]     (stand-in data, for previews)
 import { writeFile, readFile } from 'node:fs/promises';
 
 const LOGIN = process.env.STATS_LOGIN || 'Aadharbindal';
-const OUT = process.env.STATS_OUT || new URL('../assets/stats-s4.svg', import.meta.url);
+const OUT = process.env.STATS_OUT || new URL('../assets/stats-s5.svg', import.meta.url);
 const args = new Set(process.argv.slice(2));
 const STATIC = args.has('--static');
 
@@ -148,7 +148,7 @@ function render(s) {
 
   p(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="GitHub stats for ${esc(LOGIN)}: ${fmt(s.total)} contributions in the last year, ${st.current}-day current streak, ${fmt(s.mergedAll)} pull requests merged, ${fmt(s.stars)} stars.">`);
   p(`<defs>
-<linearGradient id="stats" gradientUnits="userSpaceOnUse" x1="350" y1="0" x2="475" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.55" stop-color="#3B82F6"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+<linearGradient id="stats" gradientUnits="userSpaceOnUse" x1="350" y1="0" x2="475" y2="0"><stop offset="0" stop-color="#2F8CF6"/><stop offset="1" stop-color="#1673F0"/></linearGradient>
 <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
 <linearGradient id="iconBlue" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
 <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#FACC15"/></linearGradient>

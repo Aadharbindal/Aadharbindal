@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-label="GitHub stats for Aadharbindal: 661 contributions in the last year, 6-day current streak, 8 pull requests merged, 9 stars.">
 <defs>
-<linearGradient id="stats" gradientUnits="userSpaceOnUse" x1="350" y1="0" x2="475" y2="0"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.55" stop-color="#3B82F6"/><stop offset="1" stop-color="#A855F7"/></linearGradient>
+<linearGradient id="stats" gradientUnits="userSpaceOnUse" x1="350" y1="0" x2="475" y2="0"><stop offset="0" stop-color="#2F8CF6"/><stop offset="1" stop-color="#1673F0"/></linearGradient>
 <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
 <linearGradient id="iconBlue" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
 <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#FACC15"/></linearGradient>
