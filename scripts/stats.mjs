@@ -193,9 +193,9 @@ text { font-family:'InterStats',Inter,system-ui,-apple-system,'Segoe UI',Roboto,
 
   // ---- KPI cards ----
   const kpis = [
-    { label: 'CONTRIBUTIONS', val: fmt(s.total), sub: 'In the last 12 months', subIcon: 'arrowUp', subColor: '#22C55E', icon: 'trophy', c: '#A855F7', c2: '#6366F1', tint: '#160F31', spark: sr.monthly },
-    { label: 'CURRENT STREAK', val: `${st.current}`, sub: `day${st.current === 1 ? '' : 's'} · longest ${st.longest}`, subIcon: 'flame', icon: 'calendar', c: '#2DD4BF', c2: '#14B8A6', tint: '#061F20', spark: sr.daily },
-    { label: 'MERGED PRS', val: fmt(s.mergedAll), sub: `of ${fmt(s.prsAll)} opened, all time`, icon: 'merge', c: '#3B82F6', c2: '#60A5FA', tint: '#0B1736', spark: sr.weekly, nodes: true },
+    { label: 'CONTRIBUTIONS', val: fmt(s.total), sub: 'In the last 12 months', subIcon: 'arrowUp', subColor: '#22C55E', icon: 'trophy', c: '#A855F7', c2: '#6366F1', tint: '#160F31' },
+    { label: 'CURRENT STREAK', val: `${st.current}`, sub: `day${st.current === 1 ? '' : 's'} · longest ${st.longest}`, subIcon: 'flame', icon: 'calendar', c: '#2DD4BF', c2: '#14B8A6', tint: '#061F20' },
+    { label: 'MERGED PRS', val: fmt(s.mergedAll), sub: `of ${fmt(s.prsAll)} opened, all time`, icon: 'merge', c: '#3B82F6', c2: '#60A5FA', tint: '#0B1736' },
     { label: 'STARS EARNED', val: fmt(s.stars), sub: `${fmt(s.repos)} repos · ${fmt(s.followers)} followers`, subIcon: 'star', subColor: '#FBBF24', icon: 'star', c: '#FBBF24', c2: '#F59E0B', tint: '#1B1509', gold: true },
   ];
   const cw = 266, cg = 20, cy = 119, ch = 146;
